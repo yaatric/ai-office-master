@@ -21,10 +21,9 @@
 | **9. Documentation Writer**| Maintains READMEs & guides | Gemini Flash | Fast & token-efficient document generation |
 | **10. Maintenance Engineer**| Fixes post-launch bugs | Claude Sonnet | Fast root-cause diagnosis across codebases |
 
-## API Billing Setup Protocol
-- Uses pay-as-you-go Anthropic API key ($5 starting credit) for Claude roles to preserve quota.
-- Gemini models handle procedural/formatting/QA tasks to maximize API efficiency.
-- Anthropic API Key live tested & active.
+## Quota Optimization & Cost Management Protocol
+- **Quota Protection**: Actively prioritize Antigravity's built-in free Gemini Pro & Flash models for code scanning, test execution, formatting, and documentation to protect the $5 Claude API balance.
+- **Claude Reservation**: Reserve Claude API usage strictly for critical architecture, complex multi-file logic, and security audits.
 
 ## Standard Operating Workflow
 Request → Plan (PM, founder approval) → Build (Engineers) → Self-test (QA) → Security check (if touching auth/data/payments) → Docs update → Founder approval → Deploy/Deliver
@@ -48,7 +47,7 @@ AI_Office/
 Stored permanently at `AI_Office/master_prompts.md` for founder copy-paste convenience:
 1. Start New Project Prompt
 2. Add New Feature Prompt
-3. Fix Bug Prompt
+3. Fix Bug Prompt (Plain Language Explanation First)
 4. Code & Security Self-Review Prompt
 5. Deploy Live Prompt
 6. Anthropic API Setup Prompt
@@ -70,3 +69,4 @@ Stored permanently at `AI_Office/master_prompts.md` for founder copy-paste conve
 6. **STRICT FOLDER ISOLATION RULE**: Every project MUST live in its own isolated subfolder under `C:\Users\My Cinemahall\.gemini\antigravity\scratch\AI_Office\<project-name>\`. All file creations, edits, and commands MUST strictly stay inside that specific project directory. NEVER touch, modify, or overwrite files belonging to another project.
 7. **MASTER PROMPTS LIBRARY**: Continuously update `AI_Office/master_prompts.md` whenever new prompt workflows are introduced.
 8. **GITHUB CLOUD SYNC**: Automatically sync and push all framework and project changes to GitHub repository (`yaatric/ai-office-master`) for 100% cloud backup safety.
+9. **PLAIN LANGUAGE BUG DIAGNOSIS & QUOTA GUARD**: Always explain the root cause of any bug in simple, non-technical terms before applying fixes. Fix bugs incrementally one by one. Constantly optimize token usage to preserve the founder's $5 Claude quota.
