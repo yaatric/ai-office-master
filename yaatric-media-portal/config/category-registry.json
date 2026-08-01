@@ -1,0 +1,128 @@
+{
+  "reels": {
+    "type": "video",
+    "workspace": "simple_upload",
+    "label": "Instagram Reel",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 1
+  },
+  "youtube": {
+    "type": "video",
+    "workspace": "simple_upload",
+    "label": "YouTube Vlog",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 1
+  },
+  "commercial": {
+    "type": "video",
+    "workspace": "simple_upload",
+    "label": "Commercial Ad",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 2
+  },
+  "podcast": {
+    "type": "video",
+    "workspace": "simple_upload",
+    "label": "Podcast Video",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 1
+  },
+  "corporate": {
+    "type": "video",
+    "workspace": "simple_upload",
+    "label": "Corporate Video",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 2
+  },
+  "film": {
+    "type": "video",
+    "workspace": "scene_upload",
+    "label": "Short Film",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 3
+  },
+  "documentary": {
+    "type": "video",
+    "workspace": "scene_upload",
+    "label": "Documentary",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 3
+  },
+  "wedding_film": {
+    "type": "video",
+    "workspace": "scene_upload",
+    "label": "Cinematic Wedding Film",
+    "allowed_upload_types": ["mp4", "mov"],
+    "included_revisions": 3
+  },
+  "portrait": {
+    "type": "photo",
+    "workspace": "retouch",
+    "label": "Portrait Retouch",
+    "allowed_upload_types": ["jpg", "png", "raw", "cr2", "nef"],
+    "included_revisions": 1
+  },
+  "retouch": {
+    "type": "photo",
+    "workspace": "retouch",
+    "label": "Photo Retouching",
+    "allowed_upload_types": ["jpg", "png", "raw", "cr2", "nef"],
+    "included_revisions": 1
+  },
+  "fashion": {
+    "type": "photo",
+    "workspace": "retouch",
+    "label": "Fashion Retouch",
+    "allowed_upload_types": ["jpg", "png", "raw"],
+    "included_revisions": 1
+  },
+  "passport": {
+    "type": "photo",
+    "workspace": "retouch",
+    "label": "Passport Photo",
+    "allowed_upload_types": ["jpg", "png"],
+    "included_revisions": 1
+  },
+  "album": {
+    "type": "photo",
+    "workspace": "album",
+    "label": "Wedding Album Sheet",
+    "allowed_upload_types": ["jpg", "png", "psd"],
+    "included_revisions": 2
+  },
+  "wedding": {
+    "type": "photo",
+    "workspace": "album",
+    "label": "Wedding Photography",
+    "allowed_upload_types": ["jpg", "png", "psd"],
+    "included_revisions": 2
+  },
+  "pre_wedding": {
+    "type": "photo",
+    "workspace": "album",
+    "label": "Pre-Wedding Shoot",
+    "allowed_upload_types": ["jpg", "png"],
+    "included_revisions": 2
+  },
+  "flex": {
+    "type": "photo",
+    "workspace": "flex",
+    "label": "Banner & Flex Print",
+    "allowed_upload_types": ["jpg", "png", "pdf", "tiff"],
+    "included_revisions": 1
+  },
+  "flex-design": {
+    "type": "photo",
+    "workspace": "flex",
+    "label": "Flex Design",
+    "allowed_upload_types": ["jpg", "png", "pdf", "tiff"],
+    "included_revisions": 1
+  },
+  "ecommerce": {
+    "type": "photo",
+    "workspace": "flex",
+    "label": "E-Commerce Cutout",
+    "allowed_upload_types": ["jpg", "png"],
+    "included_revisions": 1
+  }
+}
