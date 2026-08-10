@@ -21,6 +21,149 @@ const CATEGORY_QUERIES = {
   restaurants: 'luxury restaurant cafe interior ambience',
 }
 
+const KEYWORD_MAPPINGS = {
+  "baby": "baby photography backdrop studio",
+  "kids": "kids photography backdrop studio",
+  "portrait": "portrait photography studio backdrop",
+  "fashion": "fashion studio photography backdrop",
+  "model": "fashion model photoshoot studio background",
+  "beauty": "beauty photography studio backdrop",
+  "maternity": "maternity photography backdrop studio",
+  "family": "family photography studio background",
+  "couple": "couple photography romantic backdrop",
+  "prewedding": "Indian pre wedding photography backdrop",
+  "wedding": "Indian wedding photography backdrop",
+  "bengali": "Bengali wedding photography backdrop",
+  "punjabi": "Punjabi wedding photography backdrop",
+  "southindian": "South Indian wedding photography backdrop",
+  "royal": "Indian royal palace photography backdrop",
+  "floral": "floral photography studio backdrop",
+  "garden": "garden photography backdrop",
+  "beach": "tropical beach photography background",
+  "nature": "natural landscape photography background",
+  "forest": "forest photography background",
+  "mountain": "mountain landscape photography background",
+  "lake": "lake landscape photography background",
+  "waterfall": "waterfall nature photography background",
+  "sunset": "sunset landscape photography background",
+  "sunrise": "sunrise landscape photography background",
+  "sky": "dramatic sky photography background",
+  "cloud": "cloudy sky photography background",
+  "studio": "professional studio photography backdrop",
+  "white": "clean white studio photography background",
+  "black": "black studio photography backdrop",
+  "grey": "grey studio photography backdrop",
+  "minimal": "minimal clean photography studio background",
+  "luxury": "luxury interior photography background",
+  "modern": "modern interior photography background",
+  "classic": "classic elegant interior photography background",
+  "vintage": "vintage photography backdrop interior",
+  "cinematic": "cinematic photography background",
+  "dramatic": "dramatic studio photography background",
+  "neon": "neon cinematic studio background",
+  "dark": "dark moody studio photography background",
+  "gold": "elegant gold photography backdrop",
+  "silver": "elegant silver photography backdrop",
+  "wood": "wooden studio photography background",
+  "brick": "brick wall photography background",
+  "marble": "marble luxury photography background",
+  "concrete": "concrete studio photography background",
+  "wall": "aesthetic wall photography background",
+  "window": "natural window light photography background",
+  "indoor": "aesthetic indoor photography background",
+  "outdoor": "outdoor lifestyle photography background",
+  "ecommerce": "minimal ecommerce product photography background",
+  "product": "professional product photography backdrop",
+  "lifestyle": "lifestyle product photography background",
+  "catalogue": "clean product catalogue photography background",
+  "amazon": "clean ecommerce product photography background",
+  "shop": "modern retail product photography background",
+  "jewellery": "luxury jewellery photography backdrop",
+  "watch": "luxury watch product photography background",
+  "cosmetics": "cosmetics product photography backdrop",
+  "skincare": "skincare product photography background",
+  "perfume": "perfume product photography backdrop",
+  "clothing": "fashion clothing photography background",
+  "dress": "fashion dress photography studio background",
+  "saree": "Indian saree fashion photography backdrop",
+  "shoes": "footwear product photography background",
+  "bag": "handbag product photography background",
+  "electronics": "electronics product photography background",
+  "mobile": "smartphone product photography background",
+  "laptop": "laptop product photography background",
+  "furniture": "furniture lifestyle photography interior",
+  "home": "home decor photography background",
+  "decor": "home decor photography backdrop",
+  "food": "food photography restaurant background",
+  "restaurant": "elegant restaurant photography background",
+  "cafe": "aesthetic cafe photography background",
+  "bakery": "bakery food photography background",
+  "cake": "cake photography celebration backdrop",
+  "birthday": "birthday party photography backdrop",
+  "party": "party celebration photography backdrop",
+  "festival": "Indian festival photography backdrop",
+  "durga": "Durga Puja photography backdrop",
+  "diwali": "Diwali Indian festival photography backdrop",
+  "holi": "Holi Indian festival photography backdrop",
+  "eid": "Eid celebration photography backdrop",
+  "christmas": "Christmas photography backdrop",
+  "pooja": "Indian puja photography backdrop",
+  "temple": "Indian temple photography background",
+  "indian": "Indian cultural photography backdrop",
+  "kolkata": "Kolkata photography background",
+  "mumbai": "Mumbai city photography background",
+  "delhi": "Delhi city photography background",
+  "corporate": "professional corporate photography background",
+  "office": "modern office photography background",
+  "business": "professional business photography background",
+  "education": "educational photography background",
+  "medical": "clean medical photography background",
+  "hospital": "modern hospital interior photography background",
+  "realestate": "luxury real estate interior photography background",
+  "interior": "modern interior photography background",
+  "architecture": "architectural photography background",
+  "building": "modern building photography background",
+  "city": "modern city photography background",
+  "street": "urban street photography background",
+  "automotive": "luxury car photography background",
+  "car": "automotive photography studio background",
+  "bike": "motorcycle photography background",
+  "sports": "sports photography stadium background",
+  "gym": "modern gym photography background",
+  "travel": "travel photography scenic background",
+  "adventure": "adventure photography landscape background",
+  "wildlife": "wildlife nature photography background",
+  "bird": "bird nature photography background",
+  "pet": "pet photography studio backdrop",
+  "dog": "dog photography studio background",
+  "cat": "cat photography studio background",
+  "flower": "floral photography background",
+  "plant": "indoor plant photography background",
+  "greenery": "green foliage photography background",
+  "autumn": "autumn photography background",
+  "winter": "winter photography background",
+  "spring": "spring floral photography background",
+  "summer": "summer outdoor photography background",
+  "rain": "rainy cinematic photography background",
+  "night": "night city photography background",
+  "space": "space astronomy photography background",
+  "abstract": "abstract artistic photography background",
+  "texture": "abstract texture photography background",
+  "paper": "paper texture photography background",
+  "water": "water artistic photography background",
+  "smoke": "cinematic smoke photography background",
+  "bokeh": "soft bokeh photography background",
+  "lights": "studio lights photography background",
+  "golden": "golden light photography background",
+  "boho": "boho interior photography background",
+  "rustic": "rustic photography backdrop",
+  "industrial": "industrial photography background",
+  "traditional": "Indian traditional photography backdrop",
+  "cultural": "Indian cultural photography background",
+  "royalindian": "Indian royal palace photography backdrop",
+  "palace": "luxury palace photography background"
+};
+
 // Curated per-category Unsplash studio backdrops (used as fallback when no API key is set)
 const CATEGORY_MOCK_PHOTOS = {
   wedding_mandap: [
@@ -126,8 +269,24 @@ router.get('/search', async (req, res) => {
       urban: 'studio_bokeh'
     }
     const category = categoryMap[rawCategory] || rawCategory
+    let customQuery = req.query.query ? req.query.query.trim() : null
+    if (customQuery) {
+      const lowerQuery = customQuery.toLowerCase()
+      if (KEYWORD_MAPPINGS[lowerQuery]) {
+        customQuery = KEYWORD_MAPPINGS[lowerQuery]
+      }
+    }
     const page = parseInt(req.query.page) || 1
-    const query = CATEGORY_QUERIES[category] || category
+    const cacheKey = customQuery ? `q_${customQuery}_${page}` : `${category.toLowerCase()}_${page}`
+
+    if (categoryCache.has(cacheKey)) {
+      const cachedData = categoryCache.get(cacheKey)
+      if (Date.now() - cachedData.timestamp < CACHE_TTL_MS) {
+        return res.json({ success: true, cached: true, results: cachedData.results })
+      }
+    }
+
+    const query = customQuery || CATEGORY_QUERIES[category] || category
     const accessKey = process.env.UNSPLASH_ACCESS_KEY || ''
 
     if (accessKey) {
