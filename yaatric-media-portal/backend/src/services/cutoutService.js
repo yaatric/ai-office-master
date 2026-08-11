@@ -19,28 +19,28 @@ async function generateCutout(sourceFilePath, outputDir, baseFilename) {
   const cutoutRelativePath = `/uploads/${path.basename(outputDir)}/${cutoutFilename}`
 
   const rembgBin = fs.existsSync('/home/ubuntu/.local/bin/rembg') ? '/home/ubuntu/.local/bin/rembg' : 'rembg'
-  const cmd = `"${rembgBin}" i "${sourceFilePath}" "${cutoutAbsolutePath}"`
+  const cmd = `"${rembgBin}" i -m isnet-general-use "${sourceFilePath}" "${cutoutAbsolutePath}"`
 
   return new Promise((resolve) => {
     let completed = false
 
-    // 30000ms Timeout Budget — allows rembg cold-start model loading (5–15s) + inference (Locked Spec v4.5)
+    // 60000ms Timeout Budget — allows rembg cold-start model loading (5–15s) + inference (Locked Spec v4.5)
     const timer = setTimeout(() => {
       if (!completed) {
         completed = true
         const durationMs = Date.now() - startTime
-        console.warn(`[cutoutService] Timeout of 30000ms exceeded for ${baseFilename}. Marking cutoutStatus as 'pending'.`)
+        console.warn(`[cutoutService] Timeout of 60000ms exceeded for ${baseFilename}. Marking cutoutStatus as 'pending'.`)
         resolve({
           success: false,
           cutoutPath: null,
           cutoutStatus: 'pending',
           durationMs,
-          error: 'Cutout generation timed out (30000ms cap)',
+          error: 'Cutout generation timed out (60000ms cap)',
         })
       }
-    }, 30000)
+    }, 60000)
 
-    exec(cmd, { timeout: 30000 }, (err) => {
+    exec(cmd, { timeout: 60000 }, (err) => {
       if (completed) return
       completed = true
       clearTimeout(timer)
