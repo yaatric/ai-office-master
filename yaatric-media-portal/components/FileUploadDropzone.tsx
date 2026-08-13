@@ -24,6 +24,7 @@ export default function FileUploadDropzone({
   const [progress, setProgress] = useState(0)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
+  const [category, setCategory] = useState<'human' | 'object'>('human')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFileSelect = (file: File) => {
@@ -64,6 +65,7 @@ export default function FileUploadDropzone({
 
     const formData = new FormData()
     formData.append('orderId', orderId)
+    formData.append('category', category)
     formData.append('file', file)
 
     const xhr = new XMLHttpRequest()
@@ -141,7 +143,20 @@ export default function FileUploadDropzone({
 
   if (compactMode) {
     return (
-      <>
+      <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <label className="text-[11px] text-zinc-400 whitespace-nowrap">
+            Select Human or Product for better editing
+          </label>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value as 'human' | 'object')}
+            className="text-[11px] bg-zinc-900 border border-white/10 text-white rounded-md px-2 py-1 outline-none focus:border-violet-500/50"
+          >
+            <option value="human">Human</option>
+            <option value="object">Product</option>
+          </select>
+        </div>
         <input
           ref={fileInputRef}
           type="file"
@@ -159,7 +174,7 @@ export default function FileUploadDropzone({
             <>↑ Replace File</>
           )}
         </button>
-      </>
+      </div>
     )
   }
 
